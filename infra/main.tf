@@ -51,6 +51,6 @@ variable "mysql_database" {
 # Resource group
 # ---------------------------------------------
 resource "azurerm_resource_group" "rg" {
-  name     = "${var.project}-${var.environment}-rg"
+  name     = "${var.project}-${var.environment}-rg11"
   location = "Japan East"
 }
