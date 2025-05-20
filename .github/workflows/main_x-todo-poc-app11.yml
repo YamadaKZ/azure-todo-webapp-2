@@ -1,7 +1,7 @@
 # Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
 # More GitHub Actions for Azure: https://github.com/Azure/actions
 
-name: Build and deploy container app to Azure Web App - x-todo-poc-app11
+name: Build and deploy container app to Azure Web App - x-todo-webapp-test01-app
 
 on:
   push:
@@ -22,17 +22,17 @@ jobs:
     - name: Log in to registry
       uses: docker/login-action@v2
       with:
-        registry: https://xtodopocacr11.azurecr.io/
-        username: ${{ secrets.AzureAppService_ContainerUsername_36890f9319cd47919ec8dab42baebd63 }}
-        password: ${{ secrets.AzureAppService_ContainerPassword_c97a62f145994ccb975280dfc1892af2 }}
+        registry: https://${{ secrets.ContainerRegistry_ServerName }}/
+        username: ${{ secrets.ContainerRegistry_Username }}
+        password: ${{ secrets.ContainerRegistry_Password }}
 
     - name: Build and push container image to registry
       uses: docker/build-push-action@v3
       with:
-        push: true
-        tags: xtodopocacr11.azurecr.io/${{ secrets.AzureAppService_ContainerUsername_36890f9319cd47919ec8dab42baebd63 }}/todo/webapp:${{ github.sha }}
         context: ./app
         file: ./app/Dockerfile
+        push: true
+        tags: ${{ secrets.ContainerRegistry_ServerName }}/${{ secrets.ContainerRegistry_Username }}/todo/webapp:${{ github.sha }}
 
   deploy:
     runs-on: ubuntu-latest
@@ -46,7 +46,7 @@ jobs:
       id: deploy-to-webapp
       uses: azure/webapps-deploy@v2
       with:
-        app-name: 'x-todo-poc-app11'
+        app-name: 'x-todo-webapp-test01-app'
         slot-name: 'production'
-        publish-profile: ${{ secrets.AzureAppService_PublishProfile_a561baf0677440e286e2e4e032dccfba }}
-        images: 'xtodopocacr11.azurecr.io/${{ secrets.AzureAppService_ContainerUsername_36890f9319cd47919ec8dab42baebd63 }}/todo/webapp:${{ github.sha }}'
+        publish-profile: ${{ secrets.AzureAppService_PublishProfile }}
+        images: '${{ secrets.ContainerRegistry_ServerName }}/${{ secrets.ContainerRegistry_Username }}/todo/webapp:${{ github.sha }}'
