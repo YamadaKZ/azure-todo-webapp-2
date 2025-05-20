@@ -31,7 +31,8 @@ jobs:
       with:
         push: true
         tags: xtodopocacr11.azurecr.io/${{ secrets.AzureAppService_ContainerUsername_36890f9319cd47919ec8dab42baebd63 }}/todo/webapp:${{ github.sha }}
-        file: ./Dockerfile
+        context: ./app
+        file: .app/Dockerfile
 
   deploy:
     runs-on: ubuntu-latest
