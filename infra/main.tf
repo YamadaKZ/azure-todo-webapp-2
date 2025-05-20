@@ -12,7 +12,7 @@ terraform {
 # Configure the Microsoft Azure Provider
 provider "azurerm" {
   resource_provider_registrations = "none"
-  subscription_id = var.subscription_id
+  subscription_id                 = var.subscription_id
   features {}
 }
 
@@ -20,7 +20,7 @@ provider "azurerm" {
 # Variables
 # ---------------------------------------------
 variable "subscription_id" {
-  type = string  
+  type = string
 }
 
 variable "project" {
